@@ -1,0 +1,145 @@
+
+\section{\label{sec:resultados_y_analisis}Resultados y Análisis} 
+%---------------------------------------------------------------------------------------
+
+En la Tabla~\ref{tab:comparativa_global}, se presenta una comparativa entre los resultados medidos y los simulados para los valores globales de los parámetros acústicos obtenidos. Los valores globales hallados corresponden a la configuración de tres posiciones de micrófono y las dos posiciones de fuente (ver Figura \ref{fig:posiciones_mal}). Cabe destacar que no fue posible realizar este contraste para todos los parámetros estudiados, debido a que el estudio encargado de las mediciones del recinto no proporcionó registros adecuados, ni reportó todos los parámetros.
+
+\input{Tablas/comparativa_globales}
+
+Como se observa en la Tabla~\ref{tab:comparativa_global} se obtuvieron resultados satisfactorios en cuanto al ajuste del modelo para algunos parámetros como los relacionados a la claridad y a la inteligibilidad del habla, sin embargo, para los parámetros temporales de tiempo de reverberación esto no fue así, dado que en el promedio se superó el valor de 2 JND, pero como se verá en próximas secciones, esta diferencia debe analizarse por bandas.
+
+Para los parámetros relacionados con los Echo Criteria se debe mencionar que no hay una definición formal de JND para poder realizar la comparación, aunque se observa que la diferencia porcentual es cercana al 10$\%$ en ambos casos. También cabe mencionar que el análisis de estos parámetros no es representativo en base a un valor global, sino que corresponde realizarlo posición a posición, sin embargo al analizar los resultados del mapeo del recinto no se observó ningún valor que supere los umbrales comprometedores propuestos por el descriptor.
+
+
+\subsection{Análisis de Parámetros Temporales}
+\label{subsec:parametros_temporales}
+
+Dado que la medición \textit{in situ} que se tomó de referencia no se realizó con una correcta relación señal a ruido (aproximadamente 25dB), se optó por descartar el análisis del $T_{30}$. La falta de rango dinámico para el cálculo de este parámetro lo invalida, es por eso que intentar ajustar el modelo a partir del mismo sería un despropósito y afectaría negativamente al resto de los parámetros.
+
+
+En la Figura \ref{fig:T20} se presenta la comparativa entre los resultados medidos y simulados del parámetro $T_{20}$, junto con la variación del JND. Para cada banda de tercio de octava, se graficó el valor global considerando las tres posiciones de micrófono y las dos posiciones de fuente (ver Figura \ref{fig:posiciones_mal}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.53\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/T20 medido vs simulado.png}
+        \caption{}
+        \label{fig:T20_Comparativa}
+    \end{subfigure}
+    \hfill % <--- Para separar las dos subfiguras si van pegadas
+    \begin{subfigure}[b]{0.45\linewidth}
+        \centering
+    \includegraphics[width=\linewidth]{Figures/JND T20.png}
+    \caption{}
+    \label{fig:JND_T20}
+    \end{subfigure}
+    \caption{(a) Comparación de T20 simulado contra el medido, y su incertidumbre. (b) JND del T20 simulado respecto del medido. }
+    \label{fig:T20}
+\end{figure}
+
+A partir de la Figura \ref{fig:T20}, se observa que los resultados simulados presentan bandas de frecuencias en las cuales no se ha obtenido una diferencia menor a un JND. Por un lado, en la zona inferior a la banda de 250~Hz, esta diferencia puede atribuirse a que el método de simulación por partículas no resuelve la ecuación de onda para baja frecuencia, lo que genera una pérdida de precisión inherente al modelo geométrico en dicho régimen. Por otro lado, las desviaciones observadas entre las bandas de 500~y 1600 Hz podrían deberse a que en la simulación se empleó una fuente omnidireccional, cuya respuesta tanto direccional como frecuencial difiere de la del sistema de refuerzo sonoro real del recinto, del cual se desconoce su comportamiento exacto. Otra posibilidad podría ser falta de rango dinámico al momento de la medición, que haya afectado la curva de decaimiento con la cual se calcula el parámetro. Asimismo, estas diferencias pueden ser consecuencia de un ajuste impreciso en los coeficientes de absorción asignados a las superficies del modelo.
+
+En la Figura \ref{fig:EDT} se expone la comparativa para el parámetro EDT, contrastando los datos medidos y simulados y la variación del JND. Del mismo modo que el parámetro anterior, se representó el valor global por banda de tercio de octava integrando las tres posiciones de micrófono y las dos posiciones de fuente. 
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.53\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/EDT medido vs simulado.png}
+        \caption{}
+        \label{fig:EDT_Comparativa}
+    \end{subfigure}
+    \hfill % <--- Para separar las dos subfiguras si van pegadas
+    \begin{subfigure}[b]{0.46\linewidth}
+        \centering
+    \includegraphics[width=\linewidth]{Figures/JND EDT.png}
+    \caption{}
+    \label{fig:JND_EDT}
+    \end{subfigure}
+    \caption{(a) Comparación de EDT simulado contra el medido, y su incertidumbre. (b) JND del EDT simulado respecto del medido. }
+    \label{fig:EDT}
+\end{figure}
+
+A partir de la Figura \ref{fig:JND_EDT}, se evidencia que en la mayoría de las bandas de frecuencia analizadas se obtienen resultados simulados con una diferencia respecto a la medición superior a 2 JND. No obstante, al incorporar el intervalo de incertidumbre propio de los datos medidos, se aprecia que los valores simulados se encuentran contenidos dentro del rango de confianza de los valores de EDT reales. Al mismo tiempo, cabe resaltar que las magnitudes de JND obtenidas se mantienen próximas al valor objetivo.
+
+Por otra parte, en la Figura \ref{fig:EDT_T20} se muestra una comparativa entre los parámetros $EDT$ y $T_{20}$. El gráfico representa el valor global por banda de tercio de octava integrando las diez posiciones de micrófono y las tres posiciones de fuente (ver Figura \ref{fig:posiciones_completo}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figures/EDT vs T20 simulado.png}
+    \caption{Comparación entre EDT y $T_{20}$ simulados y su incertidumbre.}
+    \label{fig:EDT_T20}
+\end{figure}
+
+Como se puede observar en la Figura \ref{fig:EDT_T20}, ambos parámetros presentan valores próximos, lo cual podría indicar que el recinto presenta un porcentaje elevado de difusión y, por lo tanto, un decaimiento lineal de la energía. Es decir que la energía temprana y la energía tardía poseen una pendiente de decaimiento similar. Cabe señalar que esta característica no es propia únicamente de la simulación, sino que también se puede observar en las curvas de EDT y T20 de las mediciones, mostradas en los análisis anteriores.
+
+\subsection{Análisis de Parámetros de Inteligibilidad}
+
+En la Figura \ref{fig:Resultados_Inteligibilidad} se presentan los resultados simulados para los parámetros STI y ALcons\%. Para cada banda de tercio de octava, se graficó el valor de cada indicador en las diez posiciones de micrófono analizadas, promediando los valores obtenidos a partir de las tres posiciones de fuente (ver Figura \ref{fig:posiciones_completo}). Cabe mencionar que para estos parámetros no fue posible realizar un contraste con los valores medidos, debido a que la empresa encargada de las mediciones no disponía del equipamiento requerido para registrar dichas variables.
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/STI simulado.png}
+        \caption{}
+        \label{fig:STI}
+    \end{subfigure}
+    \hfill % <--- Para separar las dos subfiguras si van pegadas
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/ALCons simulado.png}
+        \caption{}
+        \label{fig:AlCons}
+    \end{subfigure}
+    \caption{(a) Clasificación de Speech Transmission Index por posición de asiento. (b) Clasificación de ALCons\% por posición de asiento. }
+    \label{fig:Resultados_Inteligibilidad}
+\end{figure}
+
+A partir de la Figura \ref{fig:Resultados_Inteligibilidad}, y en función de las escalas de valoración subjetiva para el STI y el ALcons\%, se observa que el recinto bajo estudio presenta una deficiente transmisibilidad de la palabra y una elevada pérdida de consonantes en la totalidad de las localidades evaluadas. En relación con la distribución espacial de los micrófonos, estos resultados permiten determinar que la sala se caracteriza por una baja inteligibilidad de la palabra en la gran mayoría de asientos. Este comportamiento coincide con los elevados tiempos de reverberación analizados en la sección anterior.
+
+Dado que el recinto se destina principalmente a la oratoria, estos resultados evidencian que la sala no se encuentra correctamente acondicionada para su uso previsto.
+
+Es importante destacar que el parámetro ALcons\% fue diseñado originalmente para habla anglosajona, por lo que su interpretación estricta debe ser evaluada con prudencia en el contexto de la lengua castellana.
+
+\subsection{Mapeos Espaciales Simulados}
+\label{subsec:mapeos_espaciales}
+
+A partir del método de simulación de partículas, se obtuvieron las distribuciones espaciales de los descriptores SPL, G, D/R y LF sobre las zonas de audiencia del recinto estudiado, promediando los resultados obtenidos para las distintas posiciones de fuente (ver Figura \ref{fig:posiciones_completo}). Estos resultados se muestran, respectivamente, en las Figuras \ref{fig:SPL_map}, \ref{fig:G_map}, \ref{fig:D/R_map} y \ref{fig:LF_map}, desde una vista en planta.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figures/Direct_SPL.png}
+    \caption{Resultados del Nivel Sonoro Directo simulado sobre el área de asientos, para la banda de tercio de octava de 1~kHz.}
+    \label{fig:SPL_map}
+\end{figure}
+
+En la Figura \ref{fig:SPL_map} se puede observar que existe una diferencia de aproximadamente 10~dB entre los asientos frontales y los traseros para el sonido directo. Esto implica que las ubicaciones traseras perciben aproximadamente una tercera parte de la energía emitida por el sistema PA, lo cual también conlleva una reducción de la relación señal-ruido para estos lugares y, por lo tanto, una peor condición de escucha.
+
+Por otra parte, al analizar la Figura \ref{fig:G_map} se percibe un nivel mayor a 0~dB en toda el área de asientos, lo cual implicaría un adecuado nivel sonoro en toda la sala. Sin embargo, este resultado también se encuentra relacionado con los elevados valores de tiempo de reverberación que presenta el recinto y la inteligibilidad ya analizada; o sea que a pesar del correcto valor de nivel sonoro, la audiencia tiende a no distinguir correctamente la palabra.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figures/G.png}
+    \caption{Resultados del \textit{Strenght Factor} simulado sobre el área de asientos, para la banda de tercio de octava de 1~kHz.}
+    \label{fig:G_map}
+\end{figure}
+
+Para analizar la Figura \ref{fig:D/R_map}, primeramente se debe mencionar que se ha establecido como tiempo límite entre campo directo y campo reverberado un valor de 35~ms, a partir del estándar considerado como tiempo de referencia para analizar la claridad. Al analizar el gráfico se puede visualizar que el parámetro no es uniforme en toda el área de audiencia, siendo la zona trasera aquella con peor relación entre sonido directo y reverberante.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figures/DR_35ms.png}
+    \caption{Resultados de la relación Sonido Directo/Reverberante simulado sobre el área de asientos, para la banda de tercio de octava de 1~kHz.}
+    \label{fig:D/R_map}
+\end{figure}
+
+Respecto a la Figura \ref{fig:LF_map}, se puede observar un valor uniforme en la mayor parte de la zona de audiencia, a excepción del área más cercana al acoplamiento acústico, donde el porcentaje de energía proveniente de los laterales aumenta considerablemente respecto al resto de los asientos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figures/LF.png}
+    \caption{Resultados de la Cantidad de Energía Lateral simulada sobre el área de asientos, para la banda de tercio de octava de 1~kHz.}
+    \label{fig:LF_map}
+\end{figure}

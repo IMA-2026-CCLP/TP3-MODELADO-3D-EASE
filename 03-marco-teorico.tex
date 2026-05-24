@@ -1,0 +1,38 @@
+
+\section{\label{sec:marco_teorico}Marco Teórico} 
+
+\subsection{Tiempo de Reverberación (\texorpdfstring{T\textsubscript{60}}{T60}, \texorpdfstring{T\textsubscript{30}}{T30}, \texorpdfstring{T\textsubscript{20}}{T20}) y Early Decay Time (EDT)}
+
+El Tiempo de Reverberación ($T_{60}$) se define como el tiempo que tarda la energía sonora en decaer 60 dB tras el cese de la fuente \cite{Sabine1922, Kuttruff}. Como el ruido de fondo suele dificultar la medición del mismo en condiciones reales, la normativa internacional ISO 3382 establece el uso de los parámetros $T_{20}$ y $T_{30}$ \cite{ISO3382-2}. Estos se calculan mediante una regresión lineal sobre tramos parciales de la curva de decaimiento (de -5 a -25 dB y de -5 a -35 dB, respectivamente) y luego se extrapolan para estimar el $T_{60}$ total \cite{Beranek2004, Vorlander2008}. 
+
+Por su parte, el Early Decay Time (EDT) se calcula con los primeros 10 dB de la caída (de 0 a -10 dB). De esta forma, se enfoca en las reflexiones inmediatas del recinto. También se la conoce como la reverberancia percibida, ya que, se correlaciona mejor con la percepción humana, en comparación al $T_{60}$.
+
+\subsection{Claridad (\texorpdfstring{C\textsubscript{50}}{C50}, \texorpdfstring{C\textsubscript{80}}{C80}) y Definición (\texorpdfstring{D\textsubscript{50}}{D50})}
+
+Estos indicadores evalúan la relación entre la energía temprana y la energía tardía. \cite{Beranek2004}. La Claridad de la Palabra ($C_{50}$) utiliza una ventana temporal de 50 ms, mientras que la Claridad Musical ($C_{80}$) se extiende a los 80 ms. La expresión matemática para ambos es \cite{ISO3382-1}:$$C_{t} = 10 \log_{10} \left( \frac{\int_{0}^{t} p^2(t) dt}{\int_{t}^{\infty} p^2(t) dt} \right) \text{ [dB]}$$El parámetro de Definición ($D_{50}$) funciona de forma similar, pero expresa porcentualmente la energía de los primeros 50 ms respecto al total de la energía recibida \cite{Meyer1952, ISO3382-1}:
+$$D_{50} = \frac{\int_{0}^{50ms} p^2(t) dt}{\int_{0}^{\infty} p^2(t) dt} \cdot 100 \text{ [\%]}$$
+
+\subsection{Inteligibilidad: Speech Transmission Index (STI) y \% ALCons}
+El STI es el estándar para medir qué tan inteligible es un mensaje. Evalúa cuánto se degrada la modulación de una señal de prueba por efectos de la reverberación y el ruido ambiente \cite{Steeneken1980, IEC60268}. Su valor va de 0 a 1, donde 1 representa una claridad perfecta del habla. 
+
+Por otro lado, la Pérdida de Articulación de Consonantes (\%ALCons) estima estadísticamente el error en la discriminación de palabras. Su valor depende de la distancia fuente-receptor, el volumen del espacio y el $T_{60}$ \cite{Peutz1971, AhnertEASE}. Para este cálculo se suele usar la fórmula empírica de Peutz:
+$$\%ALCons = 2000 \cdot \frac{T_{60}^2 \cdot r^2}{V}$$
+
+\subsection{Criterio de Eco (\textit{EK}: Echo Speech y Echo Music)}
+Estos criterios, desarrollados por Dietsch y Kraak, sirven para detectar objetivamente si una reflexión será percibida como un eco molesto \cite{Dietsch1986}. El método analiza el aumento de energía en intervalos críticos (9 ms para habla y 14 ms para música). El cálculo requiere determinar primero el tiempo de gravedad central modificado $t_s(\tau)$ \cite{Dietsch1986, EASE}:
+$$t_s(\tau) = \cfrac{\int_{0}^{\tau} |p(t)|^n \cdot t dt}{\int_{0}^{\tau} |p(t)|^n dt}$$$$EK = \frac{t_s(\tau) - t_s(\tau - \Delta \tau_E)}{\Delta \tau_E}$$
+
+\subsection{Relación Directo a Reverberante (D/R)}
+El parámetro $D/R$ mide la relación logarítmica entre la potencia del sonido directo y la del campo reverberante \cite{Kuttruff, Vorlander2008}. El punto donde ambas energías se igualan define la distancia crítica de la sala.
+$$D/R [dB] = 10 log \left( \cfrac{\int_{0}^{t_d} p^2(t) dt}{\int_{t_d}^{\infty} p^2(t) dt} \right) $$
+donde $t_d$ es el tiempo donde termina el sonido directo y aparece la primera reflexión.
+
+\subsection{\textit{Lateral Fraction} (LF)}
+La Lateral Fraction (Fracción Lateral) es un parámetro fundamental para entender la espacialidad del sonido. Compara la energía que llega lateralmente al oyente con la energía omnidireccional en los primeros 80 ms \cite{Barron1993, ISO3382-1}. Se mide habitualmente con un micrófono de patrón polar bidireccional, coloquialmente denominado figura de ocho, orientado hacia los laterales:
+$$LF [dB] = 10 log \left( \cfrac{\int_{5ms}^{80ms} p_{fig8}^2(t) dt}{\int_{0ms}^{80ms} p_{omni}^2(t) dt} \right) $$
+
+\subsection{Just Noticeable Difference (JND)}
+El JND establece el cambio mínimo que un humano puede percibir en un parámetro acústico. Se usa para validar si una simulación es aceptable frente a una medición real. Por ejemplo, se tolera una variación del 5\% en tiempos de reverberación y de 1 dB en claridad \cite{ISO3382-1, Vorlander2008, Martellotta2010}.
+
+\subsection{Propiedades de los Materiales}
+Finalmente, para que una simulación sea representativa de la realidad, se deben determinar los materiales de las superficies para definir el comportamiento de la onda en altas frecuencias. Esto se hace mediante el coeficiente de absorción (energía disipada) y el coeficiente de scattering o dispersión (energía reflejada de forma difusa) \cite{Vorlander2008, Kuttruff}.

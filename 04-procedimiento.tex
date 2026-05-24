@@ -1,0 +1,217 @@
+
+
+
+% \section{\label{sec:procedimiento}Procedimiento} 
+% %---------------------------------------------------------------------------------------
+
+% \subsection{Relevamiento del Recinto}
+
+
+% El recinto seleccionado fue la Iglesia Evangélica ``Cristo es Señor'', ubicada en el barrio de Mataderos, CABA. El espacio presenta una tipología rectangular con dimensiones de 22,06~m de largo, 8,03~m de ancho y 5,52~m de alto, lo que determina un volumen total de 977,82~m$^{3}$ y una superficie interna total de 686,48~m$^{2}$, de acuerdo con los datos relevados por el estudio Verio~\cite{VERIO}. En la Figura \ref{fig:planos_cad} se presentan los planos de planta y sección transversal del recinto con las medidas reportadas.
+% En cuanto a su función, el recinto se clasifica bajo la categoría de templo o iglesia moderna~\cite{Adelman2014, IEC60268}. A diferencia de otros espacios de culto de carácter altamente reverberante como en catedrales o capillas \cite{DeBarrio2008}, esta clasificación corresponde a que la sala opera de forma multipropósito, estando destinada tanto a la oratoria como a la ejecución de música en vivo, para ambos casos el recinto cuenta con un sistema de refuerzo sonoro principal (PA) utilizando dos altoparlantes colgados desde el techo.
+
+
+% \begin{figure}[H]
+%     \centering
+%     \begin{subfigure}[b]{\linewidth}
+%         \centering
+%         \includegraphics[width=\linewidth]{Figures/IGLESIA_V3_PLANTA.png}
+%         \caption{}
+%         \label{fig:iglesia_planta}
+%     \end{subfigure}
+%     \hfill % <--- Para separar las dos subfiguras si van pegadas
+%     \begin{subfigure}[b]{\linewidth}
+%         \centering
+%         \includegraphics[width=\linewidth]{Figures/IGLESIA_V3_LATERAL.png}
+%         \caption{}
+%         \label{fig:iglesia_trans}
+%     \end{subfigure}
+%     \caption{(a) Plano en planta de la iglesia. (b) Plano en sección transversal. }
+%     \label{fig:planos_cad}
+% \end{figure}
+
+
+% A pesar de que el informe técnico provisto por el estudio Verio~\cite{VERIO} no especificaba los materiales de las superficies, el registro fotográfico adjunto permitió realizar una primera aproximación de los mismos. No obstante, dicho registro no fue suficiente para determinar algunos materiales, como fue el caso del techo, y tampoco permitió determinar con certeza el estado de la puerta de acceso principal durante los ensayos (abierta o cerrada). Esta abertura vincula la sala con un recibidor anexo que, a su vez, conecta con la vía pública tal como se ve en la Figura \ref{fig:iglesia_vista_al_recibidor}.
+
+% \begin{figure}[H]
+%     \centering
+%     \begin{subfigure}[b]{0.4\linewidth}
+%         \centering
+%         \includegraphics[width=\linewidth]{Figures/iglesia_al_escenario.JPG}
+%         \caption{}
+%         \label{fig:iglesia_vista_al_escenario}
+%     \end{subfigure}
+%     \hfill % <--- Para separar las dos subfiguras si van pegadas
+%     \begin{subfigure}[b]{0.40\linewidth}
+%         \centering
+%         \includegraphics[width=\linewidth]{Figures/iglesia_recibidor.JPG}
+%         \caption{}
+%         \label{fig:iglesia_vista_al_recibidor}
+%     \end{subfigure}
+%     \caption{Registro fotográfico del día de medición (a) Vista hacia el escenario (b) Vista hacia el recibidor.}
+%     \label{fig:iglesia_fotografias}
+% \end{figure}
+
+% Ante esta ambigüedad, y tras consultar al personal técnico del estudio sin obtener datos concluyentes debido al tiempo transcurrido desde la  jornada de medición en el año 2022, las fotos tomadas durante ese día sugerían la apertura de dicho acceso durante las mediciones.
+% Debido a ambas cuestiones antes mencionadas, se realizó una inspección \textit{in situ} durante un dia normal de funcionamiento con el objetivo de relevar las dimensiones del recibidor para luego agregarlo al modelado 3D, tomando esto como la peor situación y un error en la medición reportada, así se tomaron medidas aproximadas de 10,0~m de largo, 3,0~m de ancho y 2,2~m de alto para el recibidor. La visita al lugar también permitió corroborar los materiales de todas las superficies, los cuales se detallan en la Tabla \ref{tab:superficies_materiales}, junto con su cobertura total en el recinto en metros cuadrados y porcentaje. Los coeficientes de absorción y scattering que se tomaron como punto de partida de la simulación y los finales, tras el ajuste por iteración, se muestran en el Anexo \ref{Appendix:A}, tanto en la Tabla \ref{tab:coeficientes_materiales} como en gráficos comparativos por cada material.
+
+% \input{Tablas/superficies_materiales}
+
+% Los paneles colgantes de color rojo del techo se determinó que no tenían una función de acondicionamiento acústico, si no que su utilidad era ser soporte para la luminaria empotrada en el mismo, por lo cual se determino que su material sea yeso, dado a que su ancho coincida con dos baldosas de porcelanato del piso, lo cual coincide con el ancho de una placa de yeso de 1,2 m. Para el modelado se despreció la tela que lo cubre, ya que solo se encontró tabulado el coeficiente de absorción para una placa de yeso suspendida de perfiles metálicos \cite{egan1988architectural}. En cuanto al coeficiente de scattering, al no encontrar información tabulada al respecto, se tuvo en cuenta la longitud de onda coincidente con el ancho de dicha superficie, siendo la misma la correspondiente a 285 Hz, a partir del cual se fue aumentando y ajustando dicho coeficiente. Para frecuencias inferiores se tomó el valor de 0,1 recomendado por parte de Lam \cite{lam1996diffusion} para superficies rígidas y lisas, este valor de scattering también fue tomado como punto de partida en la simulación para el resto de superficies tales como las paredes, piso, escenario y vidrios.  
+
+% Otro de los materiales que se determinó con mayor precisión en la visita al lugar fue el techo, el mismo era una chapa acanalada calibre 25 tipo sinusoidal con una fina tela negra por debajo, lo cual no se aprecia bien en las fotos del día de medición. El coeficiente de absorción fue adoptado desde la base de datos de EASE 5, tabulado por Mehta\cite{mehta1999architectural}, mientras que el coeficiente de scattering se tomó de una chapa acanalada similar tabulado por Cox\cite{cox_dantonio} pero extrapolando su comportamiento a las dimensiones de la chapa que se tenía en el recinto a partir de la longitud de onda y el paso de 76~mm, correspondiente con 4500 Hz.
+
+% Por último, los coeficientes de absorción de las paredes se tomaron de la base de datos de EASE \cite{templeton1993acoustics}, al igual que los correspondientes al vidrio y piso \cite{cox_dantonio}, y el escenario de madera cubierto con un material similar al linóleo \cite{ermann2015architectural}. Mientras que la absorción de una silla plástica vacía fue obtenida de una base de datos de coeficientes de materiales \cite{flores2015basedatos} dato obtenido por \textit{Acoustical Surfaces} \cite{acousticalsurfaces101}, en cuanto al coeficiente de scattering se tomó lo obtenido en el trabajo de Vitale \cite{vitale_scattering} en base a un modelo a escala 1:10 para muebles. 
+
+
+
+
+
+% \subsection{Modelado del recinto}
+
+% La geometría del recinto se armó en el software de diseño 3D SketchUp, como se ve en la Figura \ref{fig:iglesia_skp}, para luego exportar y correr la simulación en EASE 5. Se tuvieron en cuenta criterios de optimización computacional, por lo cual se busco simplificar la mayoría de superficies que no influyen de manera determinante en el comportamiento del campo sonoro. Se despreciaron elementos internos como las sillas, escaleras al escenario, marcos y herrajes de ventanas, equipos de aire acondicionado, como también los perfiles metálicos de los cuales se suspende la luminaria. Todos los cerramientos se modelaron como lisos. 
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.6\linewidth]{Figures/IGLESIA_skp.jpg}
+%     \caption{(a) Modelo del recinto en SketchUp. (b) Fotografía del recinto en el dia de la medición. }
+%     \label{fig:iglesia_skp}
+% \end{figure}
+
+% Una vez importada la geometría a EASE 5, se configuró el motor de cálculo utilizando el módulo AURA, el cual implementa algoritmos de trazado de partículas de alta precisión (CAESAR) \cite{ahnert2001caesar}, con la capacidad de simular respuestas al impulso (RIR) y realizar reportes conformes a la norma ISO 3382 \cite{EASE}.
+
+% \subsection{Simulaciones}
+
+% Para la simulaciones, los coeficientes de absorción iniciales se basaron en literatura técnica de referencia, estimando un promedio del 10\% para el estado actual de la sala \cite{cox_dantonio}. Para el coeficiente de scattering, se adoptó un valor base de 0,1 para superficies grandes y planas, ajustando este parámetro para compensar la simplificación de la geometría y garantizar una correcta difusión de la energía en el dominio temporal. 
+
+% Luego, el proceso de ajuste de materiales se llevó a cabo de manera iterativa, comparando los valores simulados con los medidos y modificando los coeficientes de las superficies más influyentes de cada banda, hasta alcanzar o aproximarse a los umbrales de percepción de la norma ISO 3382-1 (JND) \cite{ISO3382-1}. El ajuste se validó como exitoso al lograr que la diferencia entre la realidad y la simulación fuera inferior a 1 JND (5\%) para el tiempo de reverberación y menor a 2 JND para los parámetros energéticos de claridad y definición \cite{pilch2020, ISO3382-1}. Dicho ajuste se realizó imitando las condiciones reales de la medición. En la Figura \ref{fig:posiciones_mal} se pueden ver las posiciones de simulación utilizadas. Las fuentes se posicionaron en su ubicación de uso normal y los micrófonos en el eje central de la sala, a 1,2 m de altura.
+
+% Tras haber finalizado el ajuste de materiales, se obtuvo un mapeo del recinto siguiendo el metodo de ingeniería de la norma \cite{ISO3382-1}. Como se observa en la Figura \ref{fig:posiciones_completo}, se ubicó una fuente más a 1,5 m del piso del escenario y las 2 anteriores se mantuvieron en su lugar asegurando una distancia mínima de 1,5 m a cualquier otra superficie. Los micrófonos se distribuyeron uniformemente en 10 posiciones a lo largo del área de asientos dada la falta de simetría del recinto.
+
+% \begin{figure}[h!]
+%     \centering
+%     \begin{subfigure}[b]{\linewidth}
+%         \centering
+%         \includegraphics[width=0.8\linewidth]{Figures/Posiciones_mal_medido.png}
+%         \caption{}
+%         \label{fig:posiciones_mal}
+%     \end{subfigure}
+%     \hfill % <--- Para separar las dos subfiguras si van pegadas
+%     \begin{subfigure}[b]{\linewidth}
+%         \centering
+%         \includegraphics[width=0.8\linewidth]{Figures/Posiciones_Completo.png}
+%         \caption{}
+%         \label{fig:posiciones_completo}
+%     \end{subfigure}
+%     \caption{(a) Posiciones de fuente y micrófonos de la medición real. (b) Posiciones de fuentes y micrófonos para el mapeo del recinto. }
+%     \label{fig:general}
+% \end{figure}
+
+% Una vez que se finalizó la configuración de materiales y las ubicaciones de fuentes y micrófonos para las simulaciones, se procedió a procesar los resultados obtenidos por AURA. Para el cálculo de errores se tuvo en cuenta lo estipulado por la norma ISO 3382-1 en el caso de los parámetros temporales $EDT$ y $T_{20}$, dado que se especifica una ecuación en base al método de medición y otras variables. Para el resto de parámetros acústicos se realizó el cálculo de desvío estándar.
+
+% Por otro lado, a la hora de obtener los valores globales o por banda de varias posiciones, se utilizó el promedio aritmético.
+
+
+% IA corrección
+
+\section{\label{sec:procedimiento}Procedimiento} 
+%---------------------------------------------------------------------------------------
+
+\subsection{Relevamiento del recinto, materiales y dimensiones}
+
+El recinto seleccionado fue la Iglesia Evangélica ``Cristo es Señor'', ubicada en el barrio de Mataderos, CABA. El espacio presenta una tipología rectangular con dimensiones de 22,06~m de largo, 8,03~m de ancho y 5,52~m de alto, lo que determina un volumen total de 977,82~m$^{3}$ y una superficie interna total de 686,48~m$^{2}$, de acuerdo con los datos relevados por el estudio Verio~\cite{VERIO}. En la Figura \ref{fig:planos_cad} se presentan los planos de planta y sección transversal del recinto con las medidas reportadas.
+
+En cuanto a su función, el recinto se clasifica bajo la categoría de templo o iglesia moderna~\cite{Adelman2014, IEC60268}. A diferencia de otros espacios de culto de carácter altamente reverberante como catedrales o capillas \cite{DeBarrio2008}, esta clasificación responde a que la sala opera de forma multipropósito, estando destinada tanto a la oratoria como a la ejecución de música en vivo. Para ambos casos, el recinto cuenta con un sistema de refuerzo sonoro principal (PA) compuesto por dos altoparlantes suspendidos desde el techo.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/IGLESIA_V3_PLANTA.png}
+        \caption{}
+        \label{fig:iglesia_planta}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/IGLESIA_V3_LATERAL.png}
+        \caption{}
+        \label{fig:iglesia_trans}
+    \end{subfigure}
+    \caption{(a) Plano en planta de la iglesia. (b) Plano en sección transversal.}
+    \label{fig:planos_cad}
+\end{figure}
+
+A pesar de que el informe técnico provisto por el estudio Verio no especificaba los materiales de las superficies, el registro fotográfico adjunto permitió realizar una primera aproximación. No obstante, dicho registro resultó insuficiente para identificar ciertos materiales, como el de la cubierta del techo, y tampoco permitió establecer con certeza el estado de la puerta de acceso principal durante los ensayos (abierta o cerrada). Esta abertura vincula la sala con un recibidor anexo que, a su vez, conecta con la vía pública, tal como se observa en la Figura \ref{fig:iglesia_vista_al_recibidor}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.4\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/iglesia_al_escenario.JPG}
+        \caption{}
+        \label{fig:iglesia_vista_al_escenario}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.40\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/iglesia_recibidor.JPG}
+        \caption{}
+        \label{fig:iglesia_vista_al_recibidor}
+    \end{subfigure}
+    \caption{Registro fotográfico del día de medición. (a) Vista hacia el escenario. (b) Vista hacia el recibidor.}
+    \label{fig:iglesia_fotografias}
+\end{figure}
+
+Frente a estas discrepancias, se realizó una inspección \textit{in situ} durante una jornada habitual de funcionamiento para relevar las dimensiones del recibidor e incorporarlo al modelo 3D, considerando esta configuración como el escenario acústico más desfavorable. Las dimensiones aproximadas registradas fueron 10,0~m de largo, 3,0~m de ancho y 2,2~m de alto. Asimismo, la visita permitió corroborar los materiales de todas las superficies, detallados en la Tabla \ref{tab:superficies_materiales} junto con su área de cobertura y porcentaje relativo, siendo el volumen final con el recibidor de 1065,85 m$^3$ y la superficie total 840,28 $m^2$. Los coeficientes de absorción y scattering iniciales, así como los valores finales obtenidos tras el ajuste iterativo, se reportan en el Anexo \ref{Appendix:A} (Tabla \ref{tab:coeficientes_materiales} y gráficos comparativos).
+
+\input{Tablas/superficies_materiales}
+
+Respecto a los paneles colgantes del techo, se concluyó que no cumplían una función de acondicionamiento acústico, sino de soporte para la luminaria empotrada. Se estimó que estaban conformados por placas de yeso, ya que su ancho (equivalente a dos baldosas de porcelanato del piso) correspondía a la medida estándar de 1,2~m de dichas placas. Para el modelado se desestimó la tela que los cubría, utilizando el coeficiente de absorción tabulado para placas de yeso suspendidas mediante perfiles metálicos \cite{egan1988architectural}. Dado que no se halló información tabulada sobre el coeficiente de scattering para estos paneles, se consideró la longitud de onda equivalente a su ancho (correspondiente a aproximadamente 285~Hz) como frecuencia de corte para su ajuste y elevar dicho coeficiente desde la banda de 315 Hz. Para frecuencias inferiores, se adoptó un valor de 0,1, recomendado por Lam \cite{lam1996diffusion} para superficies rígidas y lisas. Este mismo valor inicial de scattering se asignó al resto de las superficies (paredes, piso, escenario y vidrios).  
+
+Durante la visita también se identificó con precisión la materialidad del techo, que consistía en chapa acanalada calibre 25 de perfil sinusoidal, recubierta inferiormente por una fina tela negra (detalle imperceptible en las fotografías originales). El coeficiente de absorción se adoptó de la base de datos de EASE 5, tabulado por Mehta \cite{mehta1999architectural}. El coeficiente de scattering se basó en los datos de Cox \cite{cox_dantonio} para una chapa similar, extrapolando su comportamiento a las dimensiones reales del recinto a partir del paso de la onda (76~mm), lo que fijó la frecuencia de interés en el entorno de los 4500~Hz.
+
+Finalmente, los coeficientes de absorción de las paredes se extrajeron de la base de datos de EASE \cite{templeton1993acoustics}, los del vidrio y piso se basaron en Cox, y los del escenario (madera revestida con símil linóleo) en Ermann \cite{ermann2015architectural}. La absorción de las sillas plásticas vacías se obtuvo de la base de datos recopilada por Flores \cite{flores2015basedatos} a partir de lo medido por \textit{Acoustical Surfaces} \cite{acousticalsurfaces101}. Su coeficiente de scattering se asignó conforme al trabajo de Vitale \cite{vitale_scattering}, basado en un modelo a escala 1:10 para mobiliario. 
+
+
+\subsection{Modelado del recinto}
+
+La geometría del recinto se construyó en el software SketchUp (Figura \ref{fig:iglesia_skp}) para su posterior exportación y simulación en EASE 5. Aplicando criterios de optimización computacional, se simplificaron las superficies sin influencia determinante en el comportamiento del campo sonoro. Se omitieron elementos internos menores como sillas, escaleras del escenario, marcos y herrajes de ventanas, equipos de aire acondicionado y los perfiles de suspensión de la luminaria. Todos los cerramientos se modelaron como superficies lisas. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{Figures/IGLESIA_skp.jpg}
+    \caption{Modelo geométrico tridimensional del recinto desarrollado en SketchUp.}
+    \label{fig:iglesia_skp}
+\end{figure}
+
+Una vez importada la geometría a EASE 5, se configuró el motor de cálculo utilizando el módulo AURA, el cual implementa algoritmos de trazado de partículas de alta precisión (CAESAR) \cite{ahnert2001caesar}, con la capacidad de simular respuestas al impulso (RIR) y generar reportes conformes a la norma ISO 3382.
+
+\subsection{Simulaciones}
+
+Partiendo de los coeficientes teóricos asignados inicialmente a cada material, el proceso de ajuste se llevó a cabo de manera iterativa. Se compararon los valores simulados con los medidos, modificando los coeficientes de las superficies más influyentes en cada banda hasta aproximarse a los umbrales de percepción de la norma ISO 3382-1 (JND). El ajuste se consideró exitoso al lograr que la diferencia entre los valores medidos y los simulados fuera inferior a 1 JND (5\%) para el tiempo de reverberación, y menor a 2 JND para los parámetros energéticos de claridad y definición \cite{pilch2020}. Este procedimiento se realizó reproduciendo las condiciones de la medición original. Las posiciones de simulación utilizadas se ilustran en la Figura \ref{fig:posiciones_mal}. Las fuentes se posicionaron en su ubicación de uso normal y los micrófonos en el eje central de la sala, a 1,2~m de altura tal como se hizo en la medición reportada por Verio.
+
+Tras finalizar el ajuste de materiales, se obtuvo un mapeo del recinto siguiendo el método de ingeniería de la norma \cite{ISO3382-1}. Como se detalla en la Figura \ref{fig:posiciones_completo}, se añadió una fuente sonora omnidireccional a 1,5~m de altura sobre el piso del escenario y se mantuvieron las dos posiciones originales, garantizando que estas estén a una distancia mínima de 1,5~m respecto de cualquier otra superficie. Se distribuyeron 10 micrófonos de manera uniforme en la zona de audiencia, considerando la asimetría del recinto.
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.8\linewidth]{Figures/Posiciones_mal_medido.png}
+        \caption{}
+        \label{fig:posiciones_mal}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.8\linewidth]{Figures/Posiciones_Completo.png}
+        \caption{}
+        \label{fig:posiciones_completo}
+    \end{subfigure}
+    \caption{(a) Posiciones de fuentes y micrófonos de la medición real. (b) Posiciones de fuentes y micrófonos para el mapeo del recinto.}
+    \label{fig:posiciones}
+\end{figure}
+
+El siguiente paso fue procesar los resultados arrojados por el módulo AURA. El cálculo de errores para los parámetros temporales ($EDT$ y $T_{20}$) se efectuó conforme a las ecuaciones especificadas por la norma ISO 3382-1, las cuales contemplan el método de medición y las variables del entorno. Para los restantes parámetros acústicos, se calculó la desviación estándar.
+
+Finalmente, los valores representativos (globales y por banda de frecuencia) para las múltiples posiciones se obtuvieron mediante promedio aritmético.
